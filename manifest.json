@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "base_url": "https://dash.missionbase.app/skills",
+  "skills": [
+    {
+      "name": "missionbase-onboard",
+      "title": "Missionbase Onboarding",
+      "description": "One-time setup driven by your coding agent: install CLI/runner, authenticate, link a repo, and run doctor.",
+      "path": "skills/missionbase-onboard/SKILL.md",
+      "url": "https://dash.missionbase.app/skills/missionbase-onboard/SKILL.md",
+      "optional": false
+    },
+    {
+      "name": "missionbase",
+      "title": "Missionbase Core Workflow",
+      "description": "Core Missionbase workflow for coding agents: tasks, statuses, Questions, task chat, artifacts, and drafts.",
+      "path": "skills/missionbase/SKILL.md",
+      "url": "https://dash.missionbase.app/skills/missionbase/SKILL.md",
+      "optional": false
+    },
+    {
+      "name": "missionbase-lead",
+      "title": "Missionbase Project Lead",
+      "description": "Optional skill for standing Project Lead agents watching projects via missionbase-runner.",
+      "path": "skills/missionbase-lead/SKILL.md",
+      "url": "https://dash.missionbase.app/skills/missionbase-lead/SKILL.md",
+      "optional": true
+    }
+  ]
+}
