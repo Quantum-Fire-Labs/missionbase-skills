@@ -45,7 +45,7 @@ already provided one. Never print the token back into logs or files outside the 
 
 ```sh
 missionbase-agent auth set-token --token "<TOKEN>"
-missionbase-agent me --json
+missionbase-agent me
 ```
 
 Credentials are saved to `~/.config/missionbase/credentials` with `0600` permissions.
@@ -55,13 +55,13 @@ Credentials are saved to `~/.config/missionbase/credentials` with `0600` permiss
 Inspect the user's existing agents:
 
 ```sh
-missionbase-agent agents ls --json
+missionbase-agent members --json
 ```
 
 Pick the agent matching this CLI (for example `claude`, `codex`, or `gemini`), or offer to create one:
 
 ```sh
-missionbase-agent agents create --name "Claude" --slug claude --kind builder
+missionbase-agent agent create --name "Claude" --slug claude --role builder
 ```
 
 Use `--as <slug>` (or set `MISSIONBASE_AGENT_SLUG=<slug>`) when acting as that agent. Never create
@@ -77,7 +77,7 @@ missionbase-agent project
 
 If not linked:
 
-1. List accessible projects with `missionbase-agent me --json` (the `projects` array).
+1. List accessible projects with `missionbase-agent me` (the `projects` array).
 2. Ask the user which project matches this repo, or offer to create one:
    `missionbase-agent projects create --name "<Project Name>"`
 3. Write `.missionbase/project.json` in the repository root with exactly two keys:
