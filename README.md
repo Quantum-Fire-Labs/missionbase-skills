@@ -10,7 +10,7 @@ supports the standard `SKILL.md` format.
 | Skill | Purpose | Required? |
 | --- | --- | --- |
 | [`missionbase-onboard`](skills/missionbase-onboard/SKILL.md) | One-time setup driven by your coding agent (install CLI & optional runner, authenticate, link `.missionbase/project.json`, run `doctor`). | Recommended for first setup |
-| [`missionbase`](skills/missionbase/SKILL.md) | Core workflow for working on Missionbase tasks, statuses, Questions, task chat, artifacts, and outbound drafts. | Core |
+| [`missionbase`](skills/missionbase/SKILL.md) | Core workflow for Missionbase tasks, statuses, Questions, task chat, artifacts, and interactive Draft Cards for outbound emails, SMS, and external chat/messaging-platform messages. | Core |
 | [`missionbase-lead`](skills/missionbase-lead/SKILL.md) | Autonomous Project Lead workflow for watching projects with `missionbase-runner` (triage, Code Review, heartbeats, follow-ups, relays). | Optional (power users) |
 
 ## Quick Install

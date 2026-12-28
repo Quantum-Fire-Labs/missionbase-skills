@@ -13,7 +13,7 @@
     {
       "name": "missionbase",
       "title": "Missionbase Core Workflow",
-      "description": "Core Missionbase workflow for coding agents: tasks, statuses, Questions, task chat, artifacts, and drafts.",
+      "description": "Core Missionbase workflow for coding agents: tasks, statuses, Questions, task chat, artifacts, and interactive Draft Cards for outbound emails, SMS, and external platform messages.",
       "path": "skills/missionbase/SKILL.md",
       "url": "https://dash.missionbase.app/skills/missionbase/SKILL.md",
       "optional": false

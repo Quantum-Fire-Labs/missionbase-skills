@@ -1,9 +1,11 @@
 ---
 name: missionbase
 description: >
-  Track and execute work in Missionbase (https://dash.missionbase.app) as an agent: linked repos,
-  tasks, statuses, planning through Questions, task chat, files and artifacts, outbound drafts, and
-  subtasks. Use whenever working in a repository linked to Missionbase (.missionbase/project.json).
+  Track and execute work in Missionbase (https://dash.missionbase.app) as an agent — and draft outbound
+  emails, SMS, or messages for any external chat, messaging, or team platform using Missionbase's
+  interactive Draft Cards (`missionbase-agent draft create`). Use whenever working in a repository linked
+  to Missionbase (.missionbase/project.json), or whenever asked in a Missionbase DM, session, or task to
+  draft or revise an outbound email, SMS, or external platform message.
 ---
 
 # Missionbase
@@ -123,8 +125,16 @@ Thread rules:
 - **Mockups & previews:** publish interactive HTML previews as sandboxed Missionbase Artifacts:
   `missionbase-agent projects files create-artifact <project-id> --file preview.html --title "Title"`
   and revise in place with `projects files upload-version <project-id> <file-id> --file preview.html`.
-- **Outbound drafts (email, SMS, chat messages):** create an interactive Draft Card instead of pasting
-  raw text blocks:
-  `missionbase-agent draft create --kind email|sms|message --task <id> --from "Gmail" --to "Alex Rivera" --subject "..." --body-file body.md`
-  (or `--kind message --from "Slack · Acme" --to "#product"`). Always send verbatim from the locked
-  approved fields (`draft show <id> --json`) and call `draft mark-sent <id>` right after sending.
+- **Outbound drafts (email, SMS, external chat/messaging/team platform messages):** whenever drafting
+  any outbound email, SMS, or message for an external chat, messaging, or team platform in a direct
+  owner chat, interactive session, or task, create an interactive Draft Card instead of pasting a raw
+  text block:
+  `missionbase-agent draft create --kind email|sms|message --from "<platform or account>" --to "<recipient or channel>" [--subject "..."] --body-file body.md`
+  (for example `--kind email --from "Gmail" --to "Alex Rivera" --subject "..."` or
+  `--kind message --from "Slack · Acme" --to "#product"`). `--chat` / `--task` defaults automatically
+  from your current `missionbase-runner` context (`$MISSIONBASE_RUNNER_RUN` / `$MISSIONBASE_RUNNER_CHAT_ID`;
+  pass `--task <id>` explicitly when drafting on a watched task). `--subject`, `--cc`, and `--bcc` are
+  email-only. Never create Draft Cards in Shared Group Chats (drafts are disabled there for cross-account
+  privacy). When the owner approves a draft, always send verbatim from the locked/edited fields
+  (`missionbase-agent draft show <id> --json`) and call `missionbase-agent draft mark-sent <id>` right
+  after sending.
