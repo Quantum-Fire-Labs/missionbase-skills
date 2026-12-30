@@ -89,10 +89,18 @@ missionbase-agent task ask <id> "Short question?" --context "Brief context." --o
 missionbase-agent task ask <id> --file questions.json
 ```
 
-Keep Question cards scannable:
-- `body`: one direct question (ideally under ~15 words).
-- `context`: optional, at most one short sentence or link (put full detail in a task message).
-- `options`: 1–4 concise, complete answers (2–6 words each).
+Keep Question cards short and scannable — **never** put step-by-step instructions, shell commands,
+code/YAML snippets, plans, or background details inside `task ask`. Always post those cleanly in the task
+thread first (`missionbase-agent task message <id> --body-file PATH` or your turn reply), then ask a short
+question:
+- For a manual owner action (adding credentials, running a command, completing a login), post the steps in
+  the task thread first, then ask a crisp confirmation question (e.g., `"Have you completed X?"` with
+  options `"Done"` and `"Not yet"`), omitting `--context`.
+- Hard CLI limits (all single-line, no line breaks or code blocks):
+  - `body`: one direct question (ideally under ~15 words; max 200 chars).
+  - `context`: optional, at most one brief sentence or link (max 240 chars); omit when the task thread
+    already has the details.
+  - `options`: 1–4 concise, complete answers (2–6 words each; max 120 chars).
 
 Waiting for answers:
 - **Inside `missionbase-runner`:** answers and thread replies arrive as your next turns. Never run
